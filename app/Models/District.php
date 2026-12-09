@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class District extends Model
+{
+    protected $fillable = ['division_id', 'slug', 'name', 'bn_name', 'official_upazila_count'];
+
+    public function division(): BelongsTo
+    {
+        return $this->belongsTo(Division::class);
+    }
+
+    public function upazilas(): HasMany
+    {
+        return $this->hasMany(Upazila::class);
+    }
+
+    public function places(): HasMany
+    {
+        return $this->hasMany(Place::class);
+    }
+}
